@@ -59,6 +59,7 @@ class RepertoireDB(Base):
     __tablename__ = "repertoire"
 
     id = Column(Integer, primary_key=True)
+    name = Column(String, nullable=False)
     pieces = relationship(
         "PieceDB",
         secondary=repertoire_piece,
@@ -79,13 +80,14 @@ class ConcertDB(Base):
     id = Column(Integer, primary_key=True)
     name = Column(String, nullable=False)
     repertoire_id = Column(Integer, ForeignKey("repertoire.id"), nullable=False)
-    place_name = Column(String)
-    address = Column(String)
-    city = Column(String)
-    country = Column(String)
-    date_and_time = Column(DateTime)
-    description = Column(String)
-    instrument = Column(String)
+    image_path = Column(String, nullable=False)
+    place_name = Column(String, nullable=False)
+    address = Column(String, nullable=False)
+    city = Column(String, nullable=False)
+    country = Column(String, nullable=False)
+    date_and_time = Column(DateTime, nullable=False)
+    description = Column(String, nullable=False)
+    instrument = Column(String, nullable=False)
 
     repertoire = relationship("RepertoireDB")
 
@@ -129,6 +131,7 @@ def piece_from_db(p: PieceDB) -> Piece:
 def repertoire_from_db(r: RepertoireDB) -> Repertoire:
     return Repertoire(
         id=r.id,
+        name=r.name,
         pieces_ids=[p.id for p in r.pieces]
     )
 
@@ -137,6 +140,7 @@ def concert_from_db(c: ConcertDB) -> Concert:
         id=c.id,
         name=c.name,
         repertoire_id=c.repertoire_id,
+        image_path=c.image_path,
         place_name=c.place_name,
         address=c.address,
         city=c.city,

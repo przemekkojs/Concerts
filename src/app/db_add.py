@@ -1,16 +1,14 @@
-from db import *
+from db import get_concerts, get_repertoire
+from classes import Concert, Repertoire
 
-def get_concerts_count() -> int:
-    return len(get_concerts)
-
-def get_solo_concerts_count() -> int:
-    counter: int = 0
+def get_solo_concerts() -> list[Concert]:
+    result:list[Concert] = []
 
     for c in get_concerts():
         if len(c.performers_id) == 1:
-            counter += 1
+            result.append(c)
 
-    return counter
+    return result
 
 def get_concerts_with_performers(performers_ids: list[int]) -> list[Concert]:
     all_concerts = get_concerts()

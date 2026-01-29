@@ -1,8 +1,9 @@
 from dataclasses import dataclass
 from datetime import datetime
+from pydantic import BaseModel
 
 @dataclass
-class Composer:
+class Composer(BaseModel):
     id: int
     name: str
     surname: str
@@ -12,7 +13,7 @@ class Composer:
 
 
 @dataclass
-class Performer:
+class Performer(BaseModel):
     id: int
     name: str
     surname: str
@@ -22,7 +23,7 @@ class Performer:
 
 
 @dataclass
-class Piece:
+class Piece(BaseModel):
     id: int
     composer_id: int
     name: str
@@ -32,15 +33,17 @@ class Piece:
 
 
 @dataclass
-class Repertoire:
+class Repertoire(BaseModel):
     id: int
+    name: str
     pieces_ids: list[int]
 
 
 @dataclass
-class Concert:
+class Concert(BaseModel):
     id: int
     name: str
+    image_path: str
     repertoire_id: int
     place_name: str
     address: str
